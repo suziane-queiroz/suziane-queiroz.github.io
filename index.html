@@ -195,7 +195,7 @@
 
     .profile {
       display: grid;
-      grid-template-columns: 160px minmax(0, 1fr);
+      grid-template-columns: 140px minmax(0, 1fr);
       align-items: center;
       gap: 45px;
       padding: 75px 0;
@@ -203,7 +203,7 @@
     }
 
     .profile-photo {
-      width: 160px;
+      width: 140px;
       max-width: 100%;
     }
 
@@ -480,13 +480,10 @@
       color: var(--ivory);
       border-radius: 10px;
       text-decoration: none;
-
       transition:
         background 0.2s ease,
         transform 0.2s ease;
     }
-
-    /* SAME HOVER EFFECT FOR BOTH ICONS */
 
     .social-links a:hover,
     .social-links .email-placeholder:hover {
@@ -499,11 +496,6 @@
       width: 30px;
       height: 30px;
     }
-
-    /*
-      Email is intentionally not clickable.
-      No email address is stored in the page.
-    */
 
     .email-placeholder {
       cursor: default;
@@ -614,14 +606,14 @@
       }
 
       .profile {
-        grid-template-columns: 110px minmax(0, 1fr);
+        grid-template-columns: 100px minmax(0, 1fr);
         align-items: center;
         gap: 18px;
         padding: 55px 0;
       }
 
       .profile-photo {
-        width: 110px;
+        width: 100px;
         max-width: 100%;
         margin: 0;
       }
@@ -728,7 +720,6 @@
         </a>
 
         <div class="nav-right">
-
           <div class="nav-links">
             <a href="#home" data-i18n="home">Home</a>
             <a href="#biography" data-i18n="biography">Biography</a>
@@ -759,8 +750,8 @@
               <option value="pt">PT</option>
             </select>
           </div>
-
         </div>
+
       </nav>
     </div>
   </header>
@@ -775,8 +766,8 @@
         <img
           src="profile.jpeg"
           alt="Portrait of Suziane Silva Queiroz"
-          width="160"
-          height="213">
+          width="140"
+          height="186">
       </div>
 
       <div class="profile-info">
@@ -923,6 +914,7 @@
 
     <section id="cv">
       <h2>Curriculum Vitae</h2>
+
       <p class="cv-note" data-i18n="cvText">
         My curriculum vitae will be available here soon.
       </p>
