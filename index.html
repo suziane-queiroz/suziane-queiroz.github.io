@@ -5,7 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Personal website and portfolio of Suziane Silva Queiroz">
-
   <title>Suziane Silva Queiroz | Personal Website</title>
 
   <!-- FAVICON: IVORY S ON NAVY BACKGROUND -->
@@ -191,7 +190,7 @@
       outline-offset: 4px;
     }
 
-    /* PROFILE */
+    /* PROFILE: TWO PHOTOS */
 
     .profile {
       display: grid;
@@ -203,14 +202,10 @@
     }
 
     .profile-photo {
+      position: relative;
       width: 140px;
       max-width: 100%;
-    }
-
-    .profile-photo img {
-      display: block;
-      width: 100%;
-      height: auto;
+      aspect-ratio: 140 / 186;
       border-radius: 10px;
       box-shadow: 0 12px 30px rgba(31,42,68,0.08);
       outline: 2px solid transparent;
@@ -221,7 +216,40 @@
         outline-color 0.35s ease;
     }
 
-    .profile-photo img:hover {
+    .profile-photo img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* NEW PHOTO IS HIDDEN INITIALLY */
+
+    .profile-photo .photo-new {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    /* COMPUTER: SHOW NEW PHOTO ON HOVER */
+
+    @media (hover: hover) and (pointer: fine) {
+      .profile-photo:hover .photo-new {
+        opacity: 1;
+      }
+    }
+
+    /* SMARTPHONE: SHOW NEW PHOTO AUTOMATICALLY */
+
+    .profile-photo.show-new .photo-new {
+      opacity: 1;
+    }
+
+    /* KEEP ORIGINAL BLUE GLOW */
+
+    .profile-photo:hover {
       transform: scale(1.035);
       outline-color: var(--electric-blue);
       box-shadow:
@@ -461,7 +489,7 @@
       font-size: 16px;
     }
 
-    /* CONTACT: LINKEDIN + EMAIL PLACEHOLDER */
+    /* CONTACT */
 
     .social-links {
       display: flex;
@@ -680,7 +708,8 @@
       .nav-links a,
       .nav-links a::after,
       .brand,
-      .profile-photo img,
+      .profile-photo,
+      .profile-photo .photo-new,
       .profile-info h1,
       .profile-info .eyebrow,
       h2,
@@ -695,7 +724,7 @@
 
       .brand:hover,
       .nav-links a:hover,
-      .profile-photo img:hover,
+      .profile-photo:hover,
       .profile-info h1:hover,
       .education-item:hover,
       .project-card:hover,
@@ -720,6 +749,7 @@
         </a>
 
         <div class="nav-right">
+
           <div class="nav-links">
             <a href="#home" data-i18n="home">Home</a>
             <a href="#biography" data-i18n="biography">Biography</a>
@@ -750,29 +780,41 @@
               <option value="pt">PT</option>
             </select>
           </div>
-        </div>
 
+        </div>
       </nav>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- PROFILE -->
+    <!-- PROFILE WITH TWO PHOTOS -->
 
     <div class="profile" id="home">
 
-      <div class="profile-photo">
+      <div class="profile-photo" id="profilePhoto">
+
+        <!-- ORIGINAL PHOTO -->
         <img
+          class="photo-original"
           src="profile.jpeg"
           alt="Portrait of Suziane Silva Queiroz"
           width="140"
           height="186">
+
+        <!-- NEW PHOTO -->
+        <img
+          class="photo-new"
+          src="profile-new.jpeg"
+          alt="Recent portrait of Suziane Silva Queiroz"
+          width="140"
+          height="186">
+
       </div>
 
       <div class="profile-info">
         <p class="eyebrow" data-i18n="portfolioLabel">
-          Personal Website & Portfolio
+          Personal Website &amp; Portfolio
         </p>
 
         <h1>Suziane</h1>
@@ -793,6 +835,7 @@
       <h2 data-i18n="biography">Biography</h2>
 
       <div class="biography-text">
+
         <p data-i18n="bioWelcome">
           Welcome to my personal website and portfolio.
         </p>
@@ -805,11 +848,11 @@
         </p>
 
         <p data-i18n="bioP2">
-          I hold a BSc in Electronic, Computer and
-          Telecommunication Engineering from the same university,
-          with a focus on Computer Science. My academic background
-          has provided me with a foundation in computer networks,
-          programming and digital systems.
+          I hold a BSc in Electronic, Computer and Telecommunication
+          Engineering from the same university, with a focus on
+          Computer Science. My academic background has provided me
+          with a foundation in computer networks, programming and
+          digital systems.
         </p>
 
         <p data-i18n="bioP3">
@@ -821,9 +864,10 @@
 
         <p data-i18n="bioP4">
           Alongside my academic journey, I continue to develop
-          my technical skills and explore new areas of
-          computer engineering.
+          my technical skills and explore new areas of computer
+          engineering.
         </p>
+
       </div>
     </section>
 
@@ -833,6 +877,7 @@
       <h2 data-i18n="education">Education</h2>
 
       <div class="education-list">
+
         <div class="education-item">
           <h3 data-i18n="masters">Master's Degree</h3>
 
@@ -856,6 +901,7 @@
             University of Cagliari
           </p>
         </div>
+
       </div>
     </section>
 
@@ -941,6 +987,7 @@
                aria-hidden="true">
             <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.266 2.37 4.266 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0Z"/>
           </svg>
+
         </a>
 
         <!-- EMAIL: NOT CLICKABLE YET -->
@@ -982,6 +1029,7 @@
           type="button"
           aria-label="Back to top"
           title="Back to top">
+
     <svg xmlns="http://www.w3.org/2000/svg"
          viewBox="0 0 24 24"
          fill="none"
@@ -993,9 +1041,13 @@
       <path d="M12 19V5"/>
       <path d="m5 12 7-7 7 7"/>
     </svg>
+
   </button>
 
   <script>
+
+    /* TRANSLATIONS */
+
     const translations = {
       en: {
         home: "Home",
@@ -1004,18 +1056,29 @@
         projects: "Projects",
         contact: "Contact",
         portfolioLabel: "Personal Website & Portfolio",
+
         bioWelcome: "Welcome to my personal website and portfolio.",
+
         bioP1: "I am currently pursuing an MSc in Computer Engineering, Cybersecurity and Artificial Intelligence at the University of Cagliari, where the programme is taught entirely in English.",
+
         bioP2: "I hold a BSc in Electronic, Computer and Telecommunication Engineering from the same university, with a focus on Computer Science. My academic background has provided me with a foundation in computer networks, programming and digital systems.",
+
         bioP3: "I am particularly interested in network security, artificial intelligence and the intersection between AI and cybersecurity. I enjoy exploring how technology can be applied to real-world challenges.",
+
         bioP4: "Alongside my academic journey, I continue to develop my technical skills and explore new areas of computer engineering.",
+
         masters: "Master's Degree",
         bachelors: "Bachelor's Degree",
         inProgress: "In progress",
+
         thesisLabel: "Bachelor's Thesis",
+
         projectP1: "Bachelor's thesis comparing traditional on-premises database management with cloud-based solutions on Amazon Web Services (AWS).",
+
         projectP2: "The work compares the two models in terms of control, costs (CapEx vs OpEx), scalability, security and operational management, and examines hybrid architectures as a balance between control and flexibility. It also covers AWS global infrastructure (Regions, Availability Zones, Edge Locations) and the main managed database services: Amazon RDS, Aurora, DynamoDB and Redshift.",
+
         projectP3: "The analysis is complemented by hands-on experience from guided AWS labs carried out during my Cloud Networking course, including the setup of a cloud database on Amazon RDS.",
+
         cvText: "My curriculum vitae will be available here soon."
       },
 
@@ -1026,18 +1089,29 @@
         projects: "Progetti",
         contact: "Contatti",
         portfolioLabel: "Sito personale e Portfolio",
+
         bioWelcome: "Benvenuti nel mio sito personale e portfolio.",
+
         bioP1: "Sto frequentando la Laurea Magistrale in Computer Engineering, Cybersecurity and Artificial Intelligence presso l'Università di Cagliari, un corso di studi erogato interamente in lingua inglese.",
+
         bioP2: "Ho conseguito la Laurea Triennale in Ingegneria Elettronica, Informatica e delle Telecomunicazioni presso lo stesso Ateneo, con un percorso orientato all'informatica. La mia formazione universitaria mi ha fornito una base nelle reti informatiche, nella programmazione e nei sistemi digitali.",
+
         bioP3: "Sono particolarmente interessata alla sicurezza delle reti, all'intelligenza artificiale e all'intersezione tra AI e cybersecurity. Mi piace esplorare come la tecnologia possa essere applicata a problemi concreti.",
+
         bioP4: "Parallelamente al mio percorso universitario, continuo a sviluppare le mie competenze tecniche e ad approfondire nuovi ambiti dell'ingegneria informatica.",
+
         masters: "Laurea Magistrale",
         bachelors: "Laurea Triennale",
         inProgress: "In corso",
+
         thesisLabel: "Tesi di Laurea Triennale",
+
         projectP1: "Tesi di laurea triennale dedicata al confronto tra la gestione tradizionale dei database on-premises e le soluzioni basate sul cloud di Amazon Web Services (AWS).",
+
         projectP2: "Il lavoro confronta i due modelli in termini di controllo, costi (CapEx e OpEx), scalabilità, sicurezza e gestione operativa, esaminando le architetture ibride come equilibrio tra controllo e flessibilità. Analizza inoltre l'infrastruttura globale AWS (Regions, Availability Zones ed Edge Locations) e i principali servizi database gestiti: Amazon RDS, Aurora, DynamoDB e Redshift.",
+
         projectP3: "L'analisi è completata da esperienze pratiche svolte nei laboratori guidati AWS durante il corso di Cloud Networking, tra cui la configurazione di un database cloud su Amazon RDS.",
+
         cvText: "Il mio curriculum vitae sarà disponibile prossimamente."
       },
 
@@ -1048,28 +1122,41 @@
         projects: "Projetos",
         contact: "Contato",
         portfolioLabel: "Site pessoal e Portfólio",
+
         bioWelcome: "Bem-vindos ao meu site pessoal e portfólio.",
+
         bioP1: "Atualmente, curso o mestrado em Computer Engineering, Cybersecurity and Artificial Intelligence na Universidade de Cagliari, com aulas ministradas inteiramente em inglês.",
+
         bioP2: "Sou graduada em Electronic, Computer and Telecommunication Engineering pela mesma universidade, com foco em Ciência da Computação. Minha formação acadêmica me proporcionou uma base em redes de computadores, programação e sistemas digitais.",
+
         bioP3: "Tenho especial interesse em segurança de redes, inteligência artificial e na interseção entre IA e cibersegurança. Gosto de explorar como a tecnologia pode ser aplicada a desafios do mundo real.",
+
         bioP4: "Paralelamente à minha formação acadêmica, continuo desenvolvendo minhas habilidades técnicas e explorando novas áreas da engenharia de computação.",
+
         masters: "Mestrado",
         bachelors: "Graduação",
         inProgress: "Em andamento",
+
         thesisLabel: "Trabalho de Conclusão de Curso",
+
         projectP1: "Trabalho de conclusão de graduação que compara o gerenciamento tradicional de bancos de dados on-premises com soluções baseadas em nuvem da Amazon Web Services (AWS).",
+
         projectP2: "O trabalho compara os dois modelos em termos de controle, custos (CapEx e OpEx), escalabilidade, segurança e gerenciamento operacional, além de examinar arquiteturas híbridas como um equilíbrio entre controle e flexibilidade. Também aborda a infraestrutura global da AWS (Regions, Availability Zones e Edge Locations) e os principais serviços gerenciados de banco de dados: Amazon RDS, Aurora, DynamoDB e Redshift.",
+
         projectP3: "A análise é complementada por experiências práticas em laboratórios guiados da AWS realizados durante a disciplina de Cloud Networking, incluindo a configuração de um banco de dados em nuvem no Amazon RDS.",
+
         cvText: "Meu currículo estará disponível em breve."
       }
     };
 
     /* LANGUAGE SWITCHING */
 
-    const languageSelect = document.getElementById("languageSelect");
+    const languageSelect =
+      document.getElementById("languageSelect");
 
     function changeLanguage(language) {
       const selected = translations[language];
+
       if (!selected) return;
 
       document.documentElement.lang =
@@ -1077,6 +1164,7 @@
 
       document.querySelectorAll("[data-i18n]").forEach(function (element) {
         const key = element.getAttribute("data-i18n");
+
         if (selected[key] !== undefined) {
           element.textContent = selected[key];
         }
@@ -1093,7 +1181,8 @@
 
     /* BACK TO TOP */
 
-    const backToTopButton = document.getElementById("backToTop");
+    const backToTopButton =
+      document.getElementById("backToTop");
 
     function updateBackToTop() {
       if (window.scrollY > 250) {
@@ -1119,6 +1208,61 @@
     });
 
     updateBackToTop();
+
+    /* PHOTO TRANSITION */
+
+    const profilePhoto =
+      document.getElementById("profilePhoto");
+
+    const mobileScreen =
+      window.matchMedia("(max-width: 600px)");
+
+    const reducedMotion =
+      window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let photoInterval = null;
+
+    function updatePhotoRotation() {
+
+      if (photoInterval !== null) {
+        clearInterval(photoInterval);
+        photoInterval = null;
+      }
+
+      profilePhoto.classList.remove("show-new");
+
+      /* AUTOMATIC ROTATION ONLY ON SMARTPHONE */
+
+      if (
+        mobileScreen.matches &&
+        !reducedMotion.matches &&
+        !document.hidden
+      ) {
+        photoInterval = setInterval(function () {
+
+          profilePhoto.classList.toggle("show-new");
+
+        }, 6000);
+      }
+    }
+
+    mobileScreen.addEventListener(
+      "change",
+      updatePhotoRotation
+    );
+
+    reducedMotion.addEventListener(
+      "change",
+      updatePhotoRotation
+    );
+
+    document.addEventListener(
+      "visibilitychange",
+      updatePhotoRotation
+    );
+
+    updatePhotoRotation();
+
   </script>
 
 </body>
